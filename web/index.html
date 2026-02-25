@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bithumb Trading Bot 2026</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>빗썸 트레이딩봇 2026 대시보드</h1>
+      <div id="health">연결 중...</div>
+    </header>
+
+    <main>
+      <section class="cards">
+        <article class="card"><h3>현재가</h3><p id="price">-</p></article>
+        <article class="card"><h3>변동률</h3><p id="change">-</p></article>
+        <article class="card"><h3>시그널</h3><p id="signal">-</p></article>
+        <article class="card"><h3>일일 PnL</h3><p id="pnl">-</p></article>
+      </section>
+
+      <section class="panel">
+        <h2>가격 추이 (최근 120캔들)</h2>
+        <canvas id="priceChart" width="1200" height="300"></canvas>
+      </section>
+
+      <section class="grid2">
+        <section class="panel">
+          <h2>핵심 지표</h2>
+          <ul id="indicators"></ul>
+          <p id="reason"></p>
+        </section>
+
+        <section class="panel">
+          <h2>전략 설정</h2>
+          <form id="settingsForm">
+            <label>심볼 <input name="symbol" value="BTC_KRW" /></label>
+            <label>리스크/트레이드 <input type="number" step="0.001" name="risk_per_trade" value="0.01" /></label>
+            <label>손절 ATR 배수 <input type="number" step="0.1" name="stop_loss_atr" value="1.8" /></label>
+            <label>목표 RR <input type="number" step="0.1" name="take_profit_rr" value="2.2" /></label>
+            <label>일일 최대손실(%) <input type="number" step="0.01" name="daily_max_loss_pct" value="0.04" /></label>
+            <button type="submit">설정 적용</button>
+          </form>
+          <div id="settingsResult"></div>
+        </section>
+      </section>
+
+      <section class="panel">
+        <h2>최근 체결</h2>
+        <table>
+          <thead>
+            <tr><th>시간</th><th>심볼</th><th>방향</th><th>가격</th><th>수량</th><th>PnL</th><th>근거</th></tr>
+          </thead>
+          <tbody id="trades"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
